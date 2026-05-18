@@ -15,6 +15,7 @@ Page({
     hintCount: 0,
     quizCompleted: false,
     progressPercent: 0,
+    studyStartTime: 0,
     keyboardRows: [
       ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
       ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
@@ -24,6 +25,51 @@ Page({
 
   onLoad: function () {
     this.loadWords()
+    this.startStudyTimer()
+  },
+
+  onShow: function () {
+    if (!this.data.studyStartTime) {
+      this.startStudyTimer()
+    }
+  },
+
+  onHide: function () {
+    this.saveStudyTime()
+  },
+
+  onUnload: function () {
+    this.saveStudyTime()
+    this.stopStudyInterval()
+  },
+
+  startStudyTimer: function () {
+    this.setData({
+      studyStartTime: Date.now()
+    })
+    
+    this.studyInterval = setInterval(() => {
+      this.saveStudyTime()
+    }, 10000)
+  },
+
+  stopStudyInterval: function () {
+    if (this.studyInterval) {
+      clearInterval(this.studyInterval)
+      this.studyInterval = null
+    }
+  },
+
+  saveStudyTime: function () {
+    if (this.data.studyStartTime && !this.data.quizCompleted) {
+      const duration = Math.floor((Date.now() - this.data.studyStartTime) / 1000)
+      if (duration > 0) {
+        app.updateTodayStudy('time', duration)
+        this.setData({
+          studyStartTime: Date.now()
+        })
+      }
+    }
   },
 
   loadWords: function () {
@@ -102,6 +148,7 @@ Page({
     const nextIndex = this.data.currentIndex + 1
     
     if (nextIndex >= this.data.words.length) {
+      this.saveStudyTime()
       this.setData({
         quizCompleted: true
       })
@@ -120,10 +167,14 @@ Page({
   },
 
   restartQuiz: function () {
+    this.saveStudyTime()
     this.loadWords()
+    this.startStudyTimer()
   },
 
   goBack: function () {
+    this.saveStudyTime()
+    this.stopStudyInterval()
     wx.switchTab({
       url: '/pages/index/index'
     })

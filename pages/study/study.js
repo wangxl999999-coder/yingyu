@@ -12,7 +12,8 @@ Page({
     studiedCount: 0,
     masteredCount: 0,
     words: [],
-    studyStartTime: 0
+    studyStartTime: 0,
+    studyInterval: null
   },
 
   onLoad: function (options) {
@@ -23,8 +24,19 @@ Page({
     this.startStudyTimer()
   },
 
+  onShow: function () {
+    if (!this.data.studyStartTime) {
+      this.startStudyTimer()
+    }
+  },
+
+  onHide: function () {
+    this.saveStudyTime()
+  },
+
   onUnload: function () {
-    this.endStudyTimer()
+    this.saveStudyTime()
+    this.stopStudyInterval()
     if (this.innerAudioContext) {
       this.innerAudioContext.stop()
       this.innerAudioContext.destroy()
@@ -36,12 +48,28 @@ Page({
     this.setData({
       studyStartTime: Date.now()
     })
+    
+    this.studyInterval = setInterval(() => {
+      this.saveStudyTime()
+    }, 10000)
   },
 
-  endStudyTimer: function () {
-    if (this.data.studyStartTime) {
+  stopStudyInterval: function () {
+    if (this.studyInterval) {
+      clearInterval(this.studyInterval)
+      this.studyInterval = null
+    }
+  },
+
+  saveStudyTime: function () {
+    if (this.data.studyStartTime && !this.data.studyCompleted) {
       const duration = Math.floor((Date.now() - this.data.studyStartTime) / 1000)
-      app.updateTodayStudy('time', duration)
+      if (duration > 0) {
+        app.updateTodayStudy('time', duration)
+        this.setData({
+          studyStartTime: Date.now()
+        })
+      }
     }
   },
 
@@ -244,6 +272,7 @@ Page({
     const nextIndex = this.data.currentIndex + 1
     
     if (nextIndex >= this.data.words.length) {
+      this.saveStudyTime()
       this.setData({
         studyCompleted: true,
         currentWord: null
@@ -260,6 +289,7 @@ Page({
   },
 
   continueStudy: function () {
+    this.saveStudyTime()
     this.setData({
       studyCompleted: false,
       studiedCount: 0,
@@ -270,6 +300,8 @@ Page({
   },
 
   goBack: function () {
+    this.saveStudyTime()
+    this.stopStudyInterval()
     wx.switchTab({
       url: '/pages/index/index'
     })
