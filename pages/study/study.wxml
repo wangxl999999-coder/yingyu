@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="study-progress">
+    <view class="progress-info">
+      <text class="progress-text">{{currentIndex + 1}} / {{totalWords}}</text>
+      <text class="progress-mode" wx:if="{{isReviewMode}}">复习模式</text>
+      <text class="progress-mode" wx:else>新词学习</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+  </view>
+
+  <view class="word-card-container" wx:if="{{currentWord}}">
+    <view class="word-card" bindtap="flipCard">
+      <view class="card-front" wx:if="{{!showBack}}">
+        <view class="word-header">
+          <text class="word-text">{{currentWord.word}}</text>
+          <view class="speak-btn" bindtap="playPronunciation" catchtap="true">
+            <text class="speak-icon">🔊</text>
+          </view>
+        </view>
+        <text class="phonetic-text">{{currentWord.phonetic}}</text>
+        <view class="flip-hint">
+          <text class="hint-text">点击卡片查看释义</text>
+        </view>
+      </view>
+
+      <view class="card-back" wx:if="{{showBack}}">
+        <view class="word-header-back">
+          <text class="word-text-back">{{currentWord.word}}</text>
+          <view class="speak-btn" bindtap="playPronunciation" catchtap="true">
+            <text class="speak-icon">🔊</text>
+          </view>
+        </view>
+        <text class="phonetic-text-back">{{currentWord.phonetic}}</text>
+        <text class="meaning-text">{{currentWord.meaning}}</text>
+        <view class="example-section">
+          <text class="example-label">例句</text>
+          <text class="example-text">{{currentWord.example}}</text>
+          <text class="example-cn">{{currentWord.exampleCn}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="word-level" wx:if="{{currentWord.level > 0}}">
+      <text class="level-label">记忆等级：</text>
+      <text class="level-value">{{getLevelName(currentWord.level)}}</text>
+    </view>
+  </view>
+
+  <view class="action-buttons" wx:if="{{showBack && currentWord}}">
+    <view class="action-col">
+      <view class="action-btn btn-danger" bindtap="markWord" data-quality="0">
+        <text class="btn-emoji">😫</text>
+        <text class="btn-label">忘记了</text>
+      </view>
+      <text class="btn-desc">完全不记得</text>
+    </view>
+    <view class="action-col">
+      <view class="action-btn btn-warning" bindtap="markWord" data-quality="1">
+        <text class="btn-emoji">😕</text>
+        <text class="btn-label">模糊</text>
+      </view>
+      <text class="btn-desc">有点印象</text>
+    </view>
+    <view class="action-col">
+      <view class="action-btn btn-success" bindtap="markWord" data-quality="2">
+        <text class="btn-emoji">😊</text>
+        <text class="btn-label">记得</text>
+      </view>
+      <text class="btn-desc">准确记忆</text>
+    </view>
+    <view class="action-col">
+      <view class="action-btn btn-primary" bindtap="markWord" data-quality="3">
+        <text class="btn-emoji">🤩</text>
+        <text class="btn-label">熟悉</text>
+      </view>
+      <text class="btn-desc">非常熟练</text>
+    </view>
+  </view>
+
+  <view class="hint-text" wx:if="{{!showBack && currentWord}}">
+    👆 点击卡片查看单词释义
+  </view>
+
+  <view class="complete-screen" wx:if="{{!currentWord && studyCompleted}}">
+    <view class="complete-icon">🎉</view>
+    <text class="complete-title">太棒了！</text>
+    <text class="complete-subtitle">本次学习已完成</text>
+    <view class="complete-stats">
+      <view class="complete-stat">
+        <text class="stat-value">{{studiedCount}}</text>
+        <text class="stat-label">学习单词</text>
+      </view>
+      <view class="complete-stat">
+        <text class="stat-value">{{masteredCount}}</text>
+        <text class="stat-label">新掌握</text>
+      </view>
+    </view>
+    <view class="complete-buttons">
+      <view class="complete-btn btn-primary" bindtap="continueStudy">继续学习</view>
+      <view class="complete-btn btn-secondary" bindtap="goBack">返回首页</view>
+    </view>
+  </view>
+</view>

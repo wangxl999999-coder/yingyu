@@ -1,0 +1,291 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f0f7ff 0%, #e8f0fe 100%);
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.study-progress {
+  margin-bottom: 40rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.progress-mode {
+  font-size: 24rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.word-card-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.word-card {
+  width: 100%;
+  min-height: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 144, 226, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 40rpx;
+  transition: transform 0.3s ease;
+}
+
+.word-card:active {
+  transform: scale(0.98);
+}
+
+.card-front {
+  text-align: center;
+}
+
+.word-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.word-text {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.speak-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speak-icon {
+  font-size: 36rpx;
+}
+
+.phonetic-text {
+  font-size: 32rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 60rpx;
+}
+
+.flip-hint {
+  margin-top: 40rpx;
+}
+
+.hint-text {
+  font-size: 26rpx;
+  color: #bbb;
+  text-align: center;
+  display: block;
+}
+
+.card-back {
+  text-align: left;
+  width: 100%;
+}
+
+.word-header-back {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.word-text-back {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.phonetic-text-back {
+  font-size: 28rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.meaning-text {
+  font-size: 36rpx;
+  color: #4A90E2;
+  font-weight: 500;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.example-section {
+  background: #f8f9fa;
+  padding: 30rpx;
+  border-radius: 16rpx;
+}
+
+.example-label {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.example-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.example-cn {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  display: block;
+}
+
+.word-level {
+  margin-top: 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.level-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.level-value {
+  font-size: 26rpx;
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  padding: 0 10rpx;
+}
+
+.action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.btn-emoji {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.btn-label {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.btn-desc {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.complete-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 40rpx;
+}
+
+.complete-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.complete-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.complete-subtitle {
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 60rpx;
+}
+
+.complete-stats {
+  display: flex;
+  gap: 80rpx;
+  margin-bottom: 60rpx;
+}
+
+.complete-stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #4A90E2;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.complete-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.complete-btn {
+  width: 100%;
+  text-align: center;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}

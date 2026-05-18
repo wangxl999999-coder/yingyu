@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="spelling-progress">
+    <view class="progress-info">
+      <text class="progress-text">{{currentIndex + 1}} / {{totalWords}}</text>
+      <text class="score-text">正确: {{correctCount}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+  </view>
+
+  <view class="spelling-card card" wx:if="{{currentWord && !quizCompleted}}">
+    <view class="meaning-section">
+      <text class="meaning-label">请根据中文释义拼写单词：</text>
+      <text class="meaning-text">{{currentWord.meaning}}</text>
+    </view>
+
+    <view class="hint-section" wx:if="{{showHint}}">
+      <text class="hint-label">提示：</text>
+      <text class="hint-text">音标: {{currentWord.phonetic}}</text>
+    </view>
+
+    <view class="input-section">
+      <view class="input-display">
+        <text class="input-text">{{userInput || '点击键盘输入'}}</text>
+      </view>
+    </view>
+
+    <view class="keyboard-section">
+      <view class="keyboard-row" wx:for="{{keyboardRows}}" wx:key="index">
+        <view class="keyboard-key" wx:for="{{item}}" wx:for-item="key" wx:key="key" bindtap="pressKey" data-key="{{key}}">
+          {{key}}
+        </view>
+      </view>
+      <view class="keyboard-row bottom-row">
+        <view class="keyboard-key hint-key" bindtap="showHintToggle" wx:if="{{!showHint}}">💡 提示</view>
+        <view class="keyboard-key hint-key" wx:else>已提示</view>
+        <view class="keyboard-key delete-key" bindtap="deleteChar">⌫</view>
+        <view class="keyboard-key submit-key" bindtap="submitAnswer">确定</view>
+      </view>
+    </view>
+
+    <view class="feedback-section" wx:if="{{showFeedback}}">
+      <view class="feedback {{isCorrect ? 'correct' : 'wrong'}}">
+        <text class="feedback-icon">{{isCorrect ? '✅' : '❌'}}</text>
+        <text class="feedback-text">{{isCorrect ? '回答正确！' : '回答错误'}}</text>
+      </view>
+      <view class="correct-answer" wx:if="{{!isCorrect}}">
+        <text class="answer-label">正确答案：</text>
+        <text class="answer-text">{{currentWord.word}}</text>
+      </view>
+      <view class="next-btn" bindtap="nextWord">下一题</view>
+    </view>
+  </view>
+
+  <view class="complete-screen" wx:if="{{quizCompleted}}">
+    <view class="complete-icon">{{correctCount / totalWords >= 0.8 ? '🏆' : '💪'}}</view>
+    <text class="complete-title">测验完成！</text>
+    <text class="complete-subtitle">
+      {{correctCount / totalWords >= 0.8 ? '太棒了，继续保持！' : '加油，多多练习！'}}
+    </text>
+    <view class="score-circle">
+      <text class="score-value">{{Math.round(correctCount / totalWords * 100)}}</text>
+      <text class="score-unit">分</text>
+    </view>
+    <view class="complete-stats">
+      <view class="stat-item">
+        <text class="stat-value text-success">{{correctCount}}</text>
+        <text class="stat-label">正确</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-danger">{{totalWords - correctCount}}</text>
+        <text class="stat-label">错误</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-warning">{{hintCount}}</text>
+        <text class="stat-label">提示使用</text>
+      </view>
+    </view>
+    <view class="complete-buttons">
+      <view class="complete-btn btn-primary" bindtap="restartQuiz">再来一次</view>
+      <view class="complete-btn btn-secondary" bindtap="goBack">返回首页</view>
+    </view>
+  </view>
+</view>

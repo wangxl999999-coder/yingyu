@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="header">
+    <view class="greeting">
+      <text class="greeting-text">{{greeting}}</text>
+      <text class="date-text">{{dateText}}</text>
+    </view>
+    <view class="streak-badge" wx:if="{{userStats.streakDays > 0}}">
+      <text class="streak-icon">🔥</text>
+      <text class="streak-text">{{userStats.streakDays}}天</text>
+    </view>
+  </view>
+
+  <view class="stats-card card">
+    <view class="stats-header">
+      <text class="stats-title">今日学习</text>
+      <text class="stats-more" bindtap="goToStatistics">查看更多 ></text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value text-primary">{{todayStudy.newWords + todayStudy.reviewWords}}</text>
+        <text class="stat-label">已背单词</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-success">{{todayStudy.masteredWords}}</text>
+        <text class="stat-label">已掌握</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-warning">{{studyTimeText}}</text>
+        <text class="stat-label">学习时长</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="vocabulary-card card">
+    <view class="vocabulary-header">
+      <text class="vocabulary-title">当前词库</text>
+      <text class="vocabulary-change" bindtap="showVocabularySelector">切换 ></text>
+    </view>
+    <view class="vocabulary-info">
+      <text class="vocabulary-icon">{{currentVocabularyInfo.icon}}</text>
+      <view class="vocabulary-detail">
+        <text class="vocabulary-name">{{currentVocabularyInfo.name}}</text>
+        <text class="vocabulary-count">共{{currentVocabularyInfo.count}}词</text>
+      </view>
+    </view>
+    <view class="vocabulary-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+      <text class="progress-text">{{masteredCount}} / {{totalCount}} 已掌握</text>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <view class="action-btn btn-primary" bindtap="startLearning">
+      <text class="btn-icon">📖</text>
+      <text class="btn-text">开始学习</text>
+    </view>
+    <view class="action-btn btn-success" bindtap="startSpelling">
+      <text class="btn-icon">✍️</text>
+      <text class="btn-text">拼写测验</text>
+    </view>
+  </view>
+
+  <view class="today-plan card">
+    <view class="plan-header">
+      <text class="plan-title">今日计划</text>
+      <text class="plan-setting" bindtap="goToSetting">设置 ></text>
+    </view>
+    <view class="plan-items">
+      <view class="plan-item">
+        <view class="plan-item-header">
+          <text class="plan-item-title">新词学习</text>
+          <text class="plan-item-count">{{todayStudy.newWords}}/{{studyPlan.dailyNewWords}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{newWordsPercent}}%; background: linear-gradient(90deg, #4A90E2, #1890FF);"></view>
+        </view>
+      </view>
+      <view class="plan-item">
+        <view class="plan-item-header">
+          <text class="plan-item-title">复习巩固</text>
+          <text class="plan-item-count">{{todayStudy.reviewWords}}/{{studyPlan.dailyReviewWords}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{reviewWordsPercent}}%; background: linear-gradient(90deg, #52C41A, #389E0D);"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-review card" wx:if="{{dueReviewCount > 0}}">
+    <view class="review-header">
+      <text class="review-title">待复习单词</text>
+      <text class="review-count">{{dueReviewCount}}词需要复习</text>
+    </view>
+    <view class="review-tip">
+      <text class="tip-icon">⏰</text>
+      <text class="tip-text">根据艾宾浩斯遗忘曲线，这些单词即将遗忘，建议及时复习！</text>
+    </view>
+    <view class="review-btn btn-warning" bindtap="startReview">立即复习</view>
+  </view>
+</view>

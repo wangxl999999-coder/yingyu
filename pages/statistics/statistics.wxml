@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="header-card card">
+    <text class="header-title">学习统计</text>
+    <text class="header-date">{{currentDate}}</text>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card card">
+      <view class="stat-icon blue">📚</view>
+      <text class="stat-value">{{totalStudied}}</text>
+      <text class="stat-label">累计学习</text>
+    </view>
+    <view class="stat-card card">
+      <view class="stat-icon green">🎯</view>
+      <text class="stat-value">{{totalMastered}}</text>
+      <text class="stat-label">已掌握</text>
+    </view>
+    <view class="stat-card card">
+      <view class="stat-icon orange">🔥</view>
+      <text class="stat-value">{{streakDays}}</text>
+      <text class="stat-label">连续天数</text>
+    </view>
+    <view class="stat-card card">
+      <view class="stat-icon purple">📅</view>
+      <text class="stat-value">{{studyDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+  </view>
+
+  <view class="today-card card">
+    <view class="card-header">
+      <text class="card-title">今日学习</text>
+    </view>
+    <view class="today-stats">
+      <view class="today-item">
+        <view class="item-circle new">
+          <text class="circle-value">{{todayNewWords}}</text>
+        </view>
+        <text class="item-label">新词</text>
+      </view>
+      <view class="today-item">
+        <view class="item-circle review">
+          <text class="circle-value">{{todayReviewWords}}</text>
+        </view>
+        <text class="item-label">复习</text>
+      </view>
+      <view class="today-item">
+        <view class="item-circle mastered">
+          <text class="circle-value">{{todayMastered}}</text>
+        </view>
+        <text class="item-label">掌握</text>
+      </view>
+      <view class="today-item">
+        <view class="item-circle time">
+          <text class="circle-value">{{studyTimeText}}</text>
+        </view>
+        <text class="item-label">时长</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="progress-card card">
+    <view class="card-header">
+      <text class="card-title">词库进度</text>
+      <text class="card-subtitle">{{currentVocabularyName}}</text>
+    </view>
+    <view class="progress-section">
+      <view class="progress-row">
+        <text class="progress-label">学习进度</text>
+        <text class="progress-percent">{{progressPercent}}%</text>
+      </view>
+      <view class="progress-bar-large">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+      <view class="progress-detail">
+        <text class="detail-text">{{masteredCount}} / {{totalWordsCount}} 已掌握</text>
+      </view>
+    </view>
+    <view class="level-distribution">
+      <text class="distribution-title">记忆等级分布</text>
+      <view class="level-bars">
+        <view class="level-bar-item" wx:for="{{levelDistribution}}" wx:key="level">
+          <view class="bar-container">
+            <view class="bar-fill" style="height: {{item.percent}}%; background: {{item.color}}"></view>
+          </view>
+          <text class="bar-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="achievement-card card">
+    <view class="card-header">
+      <text class="card-title">成就徽章</text>
+    </view>
+    <view class="badge-grid">
+      <view class="badge-item {{item.unlocked ? '' : 'locked'}}" wx:for="{{achievements}}" wx:key="id">
+        <text class="badge-icon">{{item.icon}}</text>
+        <text class="badge-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
