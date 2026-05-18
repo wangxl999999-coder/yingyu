@@ -25,6 +25,11 @@ Page({
 
   onUnload: function () {
     this.endStudyTimer()
+    if (this.innerAudioContext) {
+      this.innerAudioContext.stop()
+      this.innerAudioContext.destroy()
+      this.innerAudioContext = null
+    }
   },
 
   startStudyTimer: function () {
@@ -75,33 +80,131 @@ Page({
 
   playPronunciation: function () {
     const word = this.data.currentWord
-    if (!word) return
-
-    wx.showLoading({
-      title: '播放中...',
-      mask: true
-    })
-
-    const innerAudioContext = wx.createInnerAudioContext()
-    innerAudioContext.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word.word)}&type=2`
-    
-    innerAudioContext.onPlay(() => {
-      wx.hideLoading()
-    })
-
-    innerAudioContext.onError(() => {
-      wx.hideLoading()
+    if (!word || !word.word) {
       wx.showToast({
-        title: '播放失败',
+        title: '没有可播放的单词',
         icon: 'none'
       })
+      return
+    }
+
+    if (this.isPlaying) {
+      return
+    }
+
+    this.isPlaying = true
+    wx.showLoading({
+      title: '加载中...',
+      mask: false
     })
 
-    innerAudioContext.onEnded(() => {
-      innerAudioContext.destroy()
+    if (this.innerAudioContext) {
+      this.innerAudioContext.stop()
+      this.innerAudioContext.destroy()
+      this.innerAudioContext = null
+    }
+
+    this.innerAudioContext = wx.createInnerAudioContext()
+    this.playbackAttempted = false
+    
+    this.innerAudioContext.onPlay(() => {
+      wx.hideLoading()
+      this.isPlaying = true
     })
 
-    innerAudioContext.play()
+    this.innerAudioContext.onCanplay(() => {
+      wx.hideLoading()
+      if (!this.playbackAttempted) {
+        this.playbackAttempted = true
+        this.innerAudioContext.play()
+      }
+    })
+
+    this.innerAudioContext.onError((res) => {
+      wx.hideLoading()
+      this.isPlaying = false
+      console.error('音频播放错误:', res)
+      console.log('尝试备用发音源...')
+      
+      this.tryAlternativePronunciation(word.word)
+    })
+
+    this.innerAudioContext.onEnded(() => {
+      this.isPlaying = false
+      if (this.innerAudioContext) {
+        this.innerAudioContext.destroy()
+        this.innerAudioContext = null
+      }
+    })
+
+    this.innerAudioContext.onStop(() => {
+      this.isPlaying = false
+      if (this.innerAudioContext) {
+        this.innerAudioContext.destroy()
+        this.innerAudioContext = null
+      }
+    })
+
+    this.innerAudioContext.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word.word)}&type=2`
+  },
+
+  tryAlternativePronunciation: function (wordText) {
+    const alternativeSources = [
+      `https://api.dictionaryapi.dev/media/pronunciations/en/${wordText.toLowerCase()}-us.mp3`,
+      `https://ssl.gstatic.com/dictionary/static/sounds/20200429/${wordText.toLowerCase()}--_us_1.mp3`
+    ]
+    
+    let triedCount = 0
+    const tryNextSource = () => {
+      if (triedCount >= alternativeSources.length) {
+        wx.showToast({
+          title: '请在开发者工具中开启"不校验合法域名"',
+          icon: 'none',
+          duration: 3000
+        })
+        return
+      }
+
+      if (this.innerAudioContext) {
+        this.innerAudioContext.destroy()
+        this.innerAudioContext = null
+      }
+
+      this.innerAudioContext = wx.createInnerAudioContext()
+      this.alternativePlaybackAttempted = false
+      
+      this.innerAudioContext.onCanplay(() => {
+        if (!this.alternativePlaybackAttempted) {
+          this.alternativePlaybackAttempted = true
+          this.innerAudioContext.play()
+        }
+      })
+
+      this.innerAudioContext.onPlay(() => {
+        this.isPlaying = true
+      })
+
+      this.innerAudioContext.onError(() => {
+        triedCount++
+        tryNextSource()
+      })
+
+      this.innerAudioContext.onEnded(() => {
+        this.isPlaying = false
+        if (this.innerAudioContext) {
+          this.innerAudioContext.destroy()
+          this.innerAudioContext = null
+        }
+      })
+
+      this.innerAudioContext.onStop(() => {
+        this.isPlaying = false
+      })
+
+      this.innerAudioContext.src = alternativeSources[triedCount]
+    }
+
+    tryNextSource()
   },
 
   getLevelName: function (level) {

@@ -15,7 +15,7 @@
       <view class="card-front" wx:if="{{!showBack}}">
         <view class="word-header">
           <text class="word-text">{{currentWord.word}}</text>
-          <view class="speak-btn" bindtap="playPronunciation" catchtap="true">
+          <view class="speak-btn" catchtap="playPronunciation">
             <text class="speak-icon">🔊</text>
           </view>
         </view>
@@ -28,7 +28,7 @@
       <view class="card-back" wx:if="{{showBack}}">
         <view class="word-header-back">
           <text class="word-text-back">{{currentWord.word}}</text>
-          <view class="speak-btn" bindtap="playPronunciation" catchtap="true">
+          <view class="speak-btn" catchtap="playPronunciation">
             <text class="speak-icon">🔊</text>
           </view>
         </view>

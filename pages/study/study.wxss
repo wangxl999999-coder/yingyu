@@ -75,17 +75,24 @@
 }
 
 .speak-btn {
-  width: 80rpx;
-  height: 80rpx;
+  width: 100rpx;
+  height: 100rpx;
   background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.3);
+}
+
+.speak-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 2rpx 6rpx rgba(74, 144, 226, 0.2);
 }
 
 .speak-icon {
-  font-size: 36rpx;
+  font-size: 44rpx;
 }
 
 .phonetic-text {
